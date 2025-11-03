@@ -1,10 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Luyện tập cấu trúc điều kiện 01</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Giải Bài Tập JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        h1 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #28a745;
+        }
+
+        pre {
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+    </style>
 </head>
 <body>
+
+<h2>Bài 1: Kiểm tra chia hết</h2>
+<p>Kiểm tra $15$ có chia hết cho $5$ không.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let a1 = 15;
+let b1 = 5;
+
+if (b1 !== 0 && a1 % b1 === 0) {
+    console.log(`Bài 1: ${a1} chia hết cho ${b1}.`);
+} else if (b1 === 0) {
+    console.log(`Bài 1: Không thể chia cho 0.`);
+} else {
+    console.log(`Bài 1: ${a1} không chia hết cho ${b1}.`);
+}
+
+</script>
+    </pre>
+
+<h2>Bài 2: Kiểm tra điều kiện vào lớp 10</h2>
+<p>Kiểm tra học sinh $15$ tuổi.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let age = 15;
+const MIN_AGE_FOR_GRADE_10 = 15;
+
+if (age === MIN_AGE_FOR_GRADE_10) {
+    console.log(`Bài 2: Học sinh ${age} tuổi, đủ điều kiện vào lớp 10.`);
+} else if (age > MIN_AGE_FOR_GRADE_10) {
+    console.log(`Bài 2: Học sinh ${age} tuổi, vượt quá tuổi chuẩn vào lớp 10.`);
+} else {
+    console.log(`Bài 2: Học sinh ${age} tuổi, chưa đủ điều kiện vào lớp 10.`);
+}
+
+    </script>
+    </pre>
+
+<h2>Bài 3: So sánh với 0</h2>
+<p>So sánh số $-10$ với $0$.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let number = -10;
+
+if (number > 0) {
+    console.log(`Bài 3: ${number} là số lớn hơn 0.`);
+} else if (number < 0) {
+    console.log(`Bài 3: ${number} là số nhỏ hơn 0.`);
+} else {
+    console.log(`Bài 3: ${number} bằng 0.`);
+}
+
+</script>
+    </pre>
+
+<h2>Bài 4: Tìm giá trị lớn nhất trong 3 số</h2>
+<p>Tìm số lớn nhất trong $40, 75, 50$.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let num4_1 = 40;
+let num4_2 = 75;
+let num4_3 = 50;
+
+                       let max_value = Math.max(num4_1, num4_2, num4_3);
+console.log(`Bài 4: Giá trị lớn nhất trong ${num4_1}, ${num4_2}, ${num4_3} là: ${max_value}`);
+
+</script>
+    </pre>
+
+<h2>Bài 5: Xếp loại học lực</h2>
+<p>Điểm: KT 7.5, GK 8.0, CK 9.0.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let score_test = 7.5;
+let score_midterm = 8.0;
+let score_final = 9.0;
+
+let average_score = (score_test + score_midterm + score_final) / 3;
+average_score = parseFloat(average_score.toFixed(2)); // Chuyển lại thành số sau khi làm tròn
+
+let performance_rank;
+if (average_score >= 8.0) {
+    performance_rank = "Giỏi";
+} else if (average_score >= 6.5) {
+    performance_rank = "Khá";
+} else if (average_score >= 5.0) {
+    performance_rank = "Trung bình";
+} else {
+    performance_rank = "Yếu";
+}
+
+console.log(`Bài 5: Điểm trung bình: ${average_score}`);
+console.log(`Bài 5: Xếp loại học lực: ${performance_rank}`);
+</script>
+    </pre>
+
+<h2>Bài 6: Tính hoa hồng bán hàng</h2>
+<p>Doanh số: $75,000,000$ VNĐ.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let sales_revenue = 75000000;
+let commission_rate;
+
+if (sales_revenue >= 100000000) {
+    commission_rate = 0.10;
+} else if (sales_revenue >= 50000000) {
+    commission_rate = 0.07;
+} else {
+    commission_rate = 0.05;
+}
+
+let commission_amount = sales_revenue * commission_rate;
+
+console.log(`Bài 6: Doanh số: ${sales_revenue.toLocaleString('vi-VN')} VNĐ`);
+console.log(`Bài 6: Tỷ lệ hoa hồng: ${commission_rate * 100}%`);
+console.log(`Bài 6: Số tiền hoa hồng: ${commission_amount.toLocaleString('vi-VN')} VNĐ`);
+
+</script>
+    </pre>
+
+<h2>Bài 7: Tính cước điện thoại</h2>
+<p>Tổng số phút gọi: $150$ phút.</p>
+<pre>
+    <script>
+/* Xem kết quả trong Console */
+let total_minutes = 150;
+const BASE_FEE = 30000;
+const BASE_MINUTES = 100;
+const BASE_RATE = 500;
+const OVERHEAD_RATE = 300;
+
+let total_cost = BASE_FEE;
+let minutes_cost = 0;
+
+if (total_minutes <= BASE_MINUTES) {
+    minutes_cost = total_minutes * BASE_RATE;
+} else {
+    minutes_cost += BASE_MINUTES * BASE_RATE;
+    let overhead_minutes = total_minutes - BASE_MINUTES;
+    minutes_cost += overhead_minutes * OVERHEAD_RATE;
+}
+
+total_cost += minutes_cost;
+
+console.log(`Bài 7: Tổng số phút gọi: ${total_minutes} phút`);
+console.log(`Bài 7: Tổng cước điện thoại: ${total_cost.toLocaleString('vi-VN')} VNĐ`);
+    </script>
+    </pre>
 
 </body>
 </html>

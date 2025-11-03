@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Giải 12 Bài Tập Tính Toán</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        h1 {
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #007bff;
+            margin-top: 25px;
+        }
+        .note {
+            background-color: #e9ecef;
+            border-left: 5px solid #007bff;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        pre {
+            background-color: #333;
+            color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+<pre>
+    <script>
+
+// --- BÀI 1: Chuyển từ độ C sang độ F ---
+function convertCelsiusToFahrenheit() {
+    const celsius = 30;
+    const fahrenheit = (celsius * 9 / 5) + 32;
+    console.log(`Bài 1: ${celsius}°C = ${fahrenheit.toFixed(2)}°F`);
+}
+convertCelsiusToFahrenheit();
+
+// --- BÀI 2: Chuyển từ mét sang feet ---
+function convertMeterToFeet() {
+    const meters = 10;
+    const feet = meters * 3.2808;
+    console.log(`Bài 2: ${meters}m = ${feet.toFixed(2)}ft`);
+}
+convertMeterToFeet();
+
+// --- BÀI 3: Tính diện tích hình vuông ---
+function calculateSquareArea() {
+    const a = 5;
+    const area = a * a;
+    console.log(`Bài 3: Diện tích hình vuông cạnh ${a} là: ${area}`);
+}
+calculateSquareArea();
+
+// --- BÀI 4: Tính diện tích hình chữ nhật ---
+function calculateRectangleArea() {
+    const a = 4;
+    const b = 6;
+    const area = a * b;
+    console.log(`Bài 4: Diện tích hình chữ nhật cạnh ${a}x${b} là: ${area}`);
+}
+calculateRectangleArea();
+
+// --- BÀI 5: Tính diện tích tam giác vuông ---
+function calculateRightTriangleArea() {
+    const a = 3;
+    const b = 4;
+    const area = (a * b) / 2;
+    console.log(`Bài 5: Diện tích tam giác vuông 02 cạnh kề ${a} và ${b} là: ${area}`);
+}
+calculateRightTriangleArea();
+
+// --- BÀI 6: Giải phương trình bậc 1 (ax + b = 0) ---
+function solveLinearEquation() {
+    const a = 2;
+    const b = -8;
+    console.log(`Bài 6: Giải phương trình ${a}x + ${b} = 0`);
+
+    if (a === 0) {
+        if (b === 0) {
+            console.log("   -> Phương trình vô số nghiệm.");
+        } else {
+            console.log("   -> Phương trình vô nghiệm.");
+        }
+    } else {
+        const x = -b / a;
+        console.log(`   -> Nghiệm x = ${x.toFixed(2)}`);
+    }
+}
+solveLinearEquation();
+
+// --- BÀI 7: Giải phương trình bậc 2 (ax^2 + bx + c = 0) ---
+function solveQuadraticEquation() {
+    const a = 1;
+    const b = -3;
+    const c = 2;
+    console.log(`Bài 7: Giải phương trình ${a}x^2 + ${b}x + ${c} = 0`);
+
+    if (a === 0) {
+        console.log("   -> Đây là phương trình bậc 1. Vui lòng chạy Bài 6.");
+        return;
+    }
+
+    const delta = b * b - 4 * a * c;
+
+    if (delta < 0) {
+        console.log("   -> Phương trình vô nghiệm thực.");
+    } else if (delta === 0) {
+        const x = -b / (2 * a);
+        console.log(`   -> Nghiệm kép x1 = x2 = ${x.toFixed(2)}`);
+    } else {
+        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        console.log(`   -> Nghiệm phân biệt: x1 = ${x1.toFixed(2)}, x2 = ${x2.toFixed(2)}`);
+    }
+}
+solveQuadraticEquation();
+
+// --- BÀI 8: Kiểm tra tuổi hợp lệ ---
+function checkValidAge() {
+    const age = 45;
+    const isInteger = Number.isInteger(age);
+
+    if (isInteger && age > 0 && age < 120) {
+        console.log(`Bài 8: Tuổi ${age} là HỢP LỆ.`);
+    } else {
+        console.log(`Bài 8: Tuổi ${age} là KHÔNG HỢP LỆ.`);
+    }
+}
+checkValidAge();
+
+// --- BÀI 9: Kiểm tra cạnh tam giác ---
+function checkTriangleSides() {
+    const a = 3;
+    const b = 4;
+    const c = 5;
+    console.log(`Bài 9: Kiểm tra 3 cạnh (${a}, ${b}, ${c})`);
+
+    if (a <= 0 || b <= 0 || c <= 0) {
+        console.log("   -> KHÔNG phải là cạnh tam giác (cạnh phải > 0).");
+        return;
+    }
+
+    if (a + b > c && b + c > a && a + c > b) {
+        console.log("   -> LÀ cạnh của một tam giác.");
+    } else {
+        console.log("   -> KHÔNG phải là cạnh của một tam giác.");
+    }
+}
+checkTriangleSides();
+
+// --- BÀI 10: Tính giá điện (Mô phỏng 2 bậc) ---
+function calculateElectricityBill() {
+    const kWh = 150;
+    let total_cost = 0;
+    const BASE_KWH = 100;
+    const RATE_1 = 1806; // Bậc 1: 1-100 kWh
+    const RATE_2 = 2167; // Bậc 2: 101-200 kWh
+
+    if (kWh <= BASE_KWH) {
+        total_cost = kWh * RATE_1;
+    } else {
+        total_cost = (BASE_KWH * RATE_1) + ((kWh - BASE_KWH) * RATE_2);
+    }
+
+    console.log(`Bài 10: Tiêu thụ ${kWh} kWh.`);
+    console.log(`   -> Tổng tiền điện tạm tính (chưa VAT) là: ${total_cost.toLocaleString('vi-VN')} VNĐ`);
+}
+calculateElectricityBill();
+
+// --- BÀI 11: Tính thuế thu nhập cá nhân (Mô phỏng 2 bậc) ---
+function calculatePersonalIncomeTax() {
+    const taxable_income = 15000000; // 15 triệu VNĐ/tháng
+
+    const B1_LIMIT = 5000000;  // Bậc 1: đến 5 triệu
+    const B1_RATE = 0.05;      // 5%
+    const B2_RATE = 0.10;      // 10%
+
+    let tax = 0;
+    let remaining_income = taxable_income;
+
+    if (remaining_income <= B1_LIMIT) {
+        tax = remaining_income * B1_RATE;
+    } else {
+        // Thuế bậc 1
+        tax += B1_LIMIT * B1_RATE;
+        remaining_income -= B1_LIMIT;
+
+        // Thuế bậc 2 (phần còn lại)
+        tax += remaining_income * B2_RATE;
+    }
+
+    console.log(`Bài 11: Thu nhập chịu thuế ${taxable_income.toLocaleString('vi-VN')} VNĐ/tháng.`);
+    console.log(`   -> Thuế TNCN tạm tính: ${Math.round(tax).toLocaleString('vi-VN')} VNĐ`);
+}
+calculatePersonalIncomeTax();
+
+// --- BÀI 12: Tính lãi ngân hàng (Lãi kép) ---
+function calculateCompoundInterest() {
+    const principal = 10000000; // 10 triệu
+    const monthly_rate = 0.005; // 0.5% / tháng
+    const months = 12; // 1 năm
+
+    // Công thức: A = P * (1 + r)^n
+    let final_amount = principal * Math.pow(1 + monthly_rate, months);
+    let total_interest = final_amount - principal;
+
+    console.log(`Bài 12: Lãi kép (10 triệu, 0.5%/tháng, 12 tháng)`);
+    console.log(`   -> Tổng lãi: ${Math.round(total_interest).toLocaleString('vi-VN')} VNĐ`);
+    console.log(`   -> Tổng tiền: ${Math.round(final_amount).toLocaleString('vi-VN')} VNĐ`);
+}
+calculateCompoundInterest();
+    </script>
+
+    </pre>
+
+<script>
+    // Chạy lại tất cả các hàm để đảm bảo kết quả được in ra Console
+    convertCelsiusToFahrenheit();
+    convertMeterToFeet();
+    calculateSquareArea();
+    calculateRectangleArea();
+    calculateRightTriangleArea();
+    solveLinearEquation();
+    solveQuadraticEquation();
+    checkValidAge();
+    checkTriangleSides();
+    calculateElectricityBill();
+    calculatePersonalIncomeTax();
+    calculateCompoundInterest();
+</script>
+
+</body>
+</html>
