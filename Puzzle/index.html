@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Puzzle</title>
+    <style>
+        .effect {
+            box-shadow: 0 4px 8px 0 rgba(255, 0, 0, 0.6), 0 6px 20px 0 rgba(239, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <img src="img/funny-cat1_part1x1.jpg" width=600 height=160 alt="" id="img1"><br>
+    <img src="img/monkey_part2x1.jpg" width=600 height=160 alt="" id="img2"><br>
+    <img src="img/funny-cat1_part3x1.jpg" width="600" height="160" alt="" id="img3"><br>
+    <img src="img/panda_swap_part4x1.jpg" width=600 height=160 alt="" id="img4"><br>
+    <img src="img/monkey_part5x1.jpg" width=600 height=160 alt="" id="img5"><br>
+    <script>
+        let img1 = document.getElementById('img1');
+        let img2 = document.getElementById('img2');
+        let img3 = document.getElementById('img3');
+        let img4 = document.getElementById('img4');
+        let img5 = document.getElementById('img5');
+
+        function checkWin() {
+            if (img1.src.includes('funny-cat1_part1x1.jpg')
+            && img2.src.includes('funny-cat1_part2x1.jpg')
+            && img3.src.includes('funny-cat1_part3x1.jpg')
+            && img4.src.includes('funny-cat1_part4x1.jpg')
+            && img5.src.includes('funny-cat1_part5x1.jpg')){
+                alert("Win");
+                img1.classList.add('effect');
+                img2.classList.add('effect');
+                img3.classList.add('effect');
+                img4.classList.add('effect');
+                img5.classList.add('effect');
+            }else if(img1.src.includes('monkey_part1x1.jpg')
+            && img2.src.includes('monkey_part2x1.jpg')
+            && img3.src.includes('monkey_part3x1.jpg')
+            && img4.src.includes('monkey_part4x1.jpg')
+            && img5.src.includes('monkey_part5x1.jpg')){
+                alert("Win");
+                img1.classList.add('effect');
+                img2.classList.add('effect');
+                img3.classList.add('effect');
+                img4.classList.add('effect');
+                img5.classList.add('effect');
+            }else if(img1.src.includes('panda_swap_part1x1.jpg')
+            && img2.src.includes('panda_swap_part2x1.jpg')
+            && img3.src.includes('panda_swap_part3x1.jpg')
+            && img4.src.includes('panda_swap_part4x1.jpg')
+            && img5.src.includes('panda_swap_part5x1.jpg')){
+                alert("Win");
+                img1.classList.add('effect');
+                img2.classList.add('effect');
+                img3.classList.add('effect');
+                img4.classList.add('effect');
+                img5.classList.add('effect');
+            }else {
+                img1.classList.remove('effect');
+                img2.classList.remove('effect');
+                img3.classList.remove('effect');
+                img4.classList.remove('effect');
+                img5.classList.remove('effect');
+            }
+        }
+
+        document.getElementById('img1').addEventListener('click', function () {
+            console.log(this.src);
+            if (this.src.includes('funny-cat1_part1x1.jpg')){
+                this.src = 'img/monkey_part1x1.jpg';
+            }else if(img2.src.includes('monkey_part1x1.jpg')) {
+                this.src = 'img/panda_swap_part1x1.jpg';
+            }else {
+                this.src = 'img/funny-cat1_part1x1.jpg';
+            }
+            checkWin();
+        })
+
+        document.getElementById('img2').addEventListener('click', function () {
+            console.log(this.src);
+            if (this.src.includes('funny-cat1_part2x1.jpg')){
+                this.src = 'img/monkey_part2x1.jpg';
+            }else if(img2.src.includes('monkey_part2x1.jpg')) {
+                this.src = 'img/panda_swap_part2x1.jpg';
+            }else {
+                this.src = 'img/funny-cat1_part2x1.jpg';
+            }
+            checkWin();
+        })
+
+        document.getElementById('img3').addEventListener('click', function () {
+            console.log(this.src);
+            if (this.src.includes('funny-cat1_part3x1.jpg')){
+                this.src = 'img/monkey_part3x1.jpg';
+            }else if(img2.src.includes('monkey_part3x1.jpg')) {
+                this.src = 'img/panda_swap_part3x1.jpg';
+            }else {
+                this.src = 'img/funny-cat1_part3x1.jpg';
+            }
+            checkWin();
+        })
+
+        document.getElementById('img4').addEventListener('click', function () {
+            console.log(this.src);
+            if (this.src.includes('funny-cat1_part4x1.jpg')){
+                this.src = 'img/monkey_part4x1.jpg';
+            }else if(img2.src.includes('monkey_part4x1.jpg')) {
+                this.src = 'img/panda_swap_part4x1.jpg';
+            }else {
+                this.src = 'img/funny-cat1_part4x1.jpg';
+            }
+            checkWin();
+        })
+
+        document.getElementById('img5').addEventListener('click', function () {
+            console.log(this.src);
+            if (this.src.includes('funny-cat1_part5x1.jpg')){
+                this.src = 'img/monkey_part5x1.jpg';
+            }else if(img2.src.includes('monkey_part5x1.jpg')) {
+                this.src = 'img/panda_swap_part5x1.jpg';
+            }else {
+                this.src = 'img/funny-cat1_part5x1.jpg';
+            }
+            checkWin();
+        })
+    </script>
+</body>
+</html>

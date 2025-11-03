@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch case</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        h1 {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #343a40;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .exercise-container {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            font-weight: bold;
+            min-width: 100px;
+        }
+        input[type="number"], select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            flex-grow: 1;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #1e7e34;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            font-weight: bold;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Các Ứng Dụng Lập Trình Cơ Bản (Dùng Switch Case)</h1>
+
+<div class="exercise-container">
+    <h2>1. Tính Số Ngày Trong Tháng 🗓️</h2>
+    <div class="input-group">
+        <label for="monthInput">Nhập Tháng (1-12):</label>
+        <input type="number" id="monthInput" value="1" min="1" max="12">
+        <label for="yearInput">Nhập Năm (tùy chọn):</label>
+        <input type="number" id="yearInput" value="2024" min="1900">
+        <button onclick="calculateDaysInMonth()">Tính Số Ngày</button>
+    </div>
+    <div class="result" id="resultMonth">Kết quả sẽ hiển thị ở đây.</div>
+</div>
+    <div class="result" id="resultCurrency"></div>
+</div>
+
+<script>
+    // Tỉ giá tham khảo (1 USD = 25,450 VND)
+    const EXCHANGE_RATE = 25450;
+
+    // --- BÀI TÍNH SỐ NGÀY TRONG THÁNG (SỬ DỤNG SWITCH CASE) ---
+    function isLeap(year) {
+        // Năm nhuận: chia hết cho 4 VÀ (KHÔNG chia hết cho 100 HOẶC chia hết cho 400)
+        return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    function calculateDaysInMonth() {
+        const month = parseInt(document.getElementById('monthInput').value);
+        const year = parseInt(document.getElementById('yearInput').value);
+        const resultElement = document.getElementById('resultMonth');
+        let days;
+
+        if (isNaN(month) || month < 1 || month > 12) {
+            resultElement.innerHTML = 'Lỗi: Vui lòng nhập tháng hợp lệ (1-12).';
+            return;
+        }
+
+        // SỬ DỤNG SWITCH CASE để xác định số ngày
+        switch (month) {
+            case 1: // Tháng 1
+            case 3: // Tháng 3
+            case 5: // Tháng 5
+            case 7: // Tháng 7
+            case 8: // Tháng 8
+            case 10: // Tháng 10
+            case 12: // Tháng 12
+                days = 31;
+                break;
+            case 4: // Tháng 4
+            case 6: // Tháng 6
+            case 9: // Tháng 9
+            case 11: // Tháng 11
+                days = 30;
+                break;
+            case 2: // Tháng 2 (Phụ thuộc vào năm nhuận)
+                if (isNaN(year)) {
+                    days = '28 hoặc 29';
+                } else if (isLeap(year)) {
+                    days = 29;
+                } else {
+                    days = 28;
+                }
+                break;
+            default:
+                days = 'Lỗi không xác định';
+        }
+
+        if (month === 2 && !isNaN(year)) {
+            resultElement.innerHTML = `Tháng ${month} năm ${year} có <strong>${days} ngày</strong>.`;
+        } else if (month === 2 && isNaN(year)) {
+            resultElement.innerHTML = `Tháng ${month} có <strong>${days} ngày</strong> (28 nếu năm thường, 29 nếu năm nhuận).`;
+        }
+        else {
+            resultElement.innerHTML = `Tháng ${month} có <strong>${days} ngày</strong>.`;
+        }
+    }
+
+    // Chạy hàm tính số ngày trong tháng khi trang tải để hiển thị kết quả mặc định
+    document.addEventListener('DOMContentLoaded', calculateDaysInMonth);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy Tính Cơ Bản</title>
+    <style>
+        /* CSS tối thiểu để tạo giao diện */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            border: 2px solid #333;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #444;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 250px;
+        }
+
+        .display {
+            background-color: #fff;
+            color: #333;
+            font-size: 2em;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 3px;
+            overflow: hidden;
+            height: 40px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1.2em;
+            border: 1px solid #777;
+            border-radius: 3px;
+            cursor: pointer;
+            background-color: #eee;
+            transition: background-color 0.1s;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        .operator {
+            background-color: #f7a94d;
+            color: white;
+        }
+
+        .operator:hover {
+            background-color: #f59628;
+        }
+
+        .clear {
+            background-color: #d9534f;
+            color: white;
+        }
+
+        .clear:hover {
+            background-color: #c9302c;
+        }
+
+        .equals {
+            background-color: #5cb85c;
+            color: white;
+        }
+
+        .equals:hover {
+            background-color: #4cae4c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display" class="display">0</div>
+
+    <div class="buttons">
+        <button onclick="appendDisplay('1')">1</button>
+        <button onclick="appendDisplay('2')">2</button>
+        <button onclick="appendDisplay('3')">3</button>
+        <button class="operator" onclick="appendDisplay('+')">+</button>
+
+        <button onclick="appendDisplay('4')">4</button>
+        <button onclick="appendDisplay('5')">5</button>
+        <button onclick="appendDisplay('6')">6</button>
+        <button class="operator" onclick="appendDisplay('-')">-</button>
+
+        <button onclick="appendDisplay('7')">7</button>
+        <button onclick="appendDisplay('8')">8</button>
+        <button onclick="appendDisplay('9')">9</button>
+        <button class="operator" onclick="appendDisplay('*')">x</button>
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="appendDisplay('0')">0</button>
+        <button class="equals" onclick="calculateResult()">=</button>
+        <button class="operator" onclick="appendDisplay('/')">/</button>
+    </div>
+</div>
+
+<script src="calculator.js"></script>
+
+</body>
+</html>
